@@ -1,0 +1,6 @@
+packages:
+  - libraries/*
+  - services/*
+  - db
+
+failIfNoMatch: true
