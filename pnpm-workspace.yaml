@@ -2,5 +2,6 @@ packages:
   - libraries/*
   - services/*
   - db
+  - infrastructure/tooling
 
 failIfNoMatch: true

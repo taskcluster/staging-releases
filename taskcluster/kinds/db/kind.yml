@@ -24,11 +24,11 @@ tasks:
     description: db library tests
     run:
       command: >-
-        corepack pnpm install --frozen-lockfile &> /dev/null &&
+        corepack pnpm install --frozen-lockfile &&
         corepack pnpm --filter @taskcluster/db test
   upgrade:
     description: pnpm db:upgrade tests
     run:
       command: >-
-        corepack pnpm install --frozen-lockfile &> /dev/null &&
+        corepack pnpm install --frozen-lockfile &&
         corepack pnpm --filter @taskcluster/db test:upgrade
