@@ -3,6 +3,14 @@
 <!-- `yarn release` will insert the existing changelog snippets here: -->
 <!-- NEXT RELEASE HERE -->
 
+## v119.0.1
+
+
+
+### OTHER
+
+▶ Additional change not described here: [bug 2102789](http://bugzil.la/2102789).
+
 ## v119.0.0
 
 ### GENERAL
