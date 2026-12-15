@@ -12,7 +12,7 @@ RUN mkdir /manifests && cp --parents \
     db/package.json libraries/*/package.json services/*/package.json \
     infrastructure/tooling/package.json \
     ui/package.json ui/pnpm-lock.yaml ui/pnpm-workspace.yaml \
-    clients/client/package.json clients/client/pnpm-lock.yaml \
+    clients/client/package.json clients/client/pnpm-lock.yaml clients/client/pnpm-workspace.yaml \
     /manifests/
 
 FROM node:26.15.0 AS build
