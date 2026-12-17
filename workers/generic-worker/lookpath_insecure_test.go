@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/taskcluster/taskcluster/v119/tools/d2g"
-	"github.com/taskcluster/taskcluster/v119/workers/generic-worker/process"
+	"github.com/taskcluster/taskcluster/v120/tools/d2g"
+	"github.com/taskcluster/taskcluster/v120/workers/generic-worker/process"
 )
 
 // A lookup that doesn't complete in time is killed, and reported as an error.
