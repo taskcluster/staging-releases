@@ -16,7 +16,7 @@ build() {
 
 echo "Building livelog:"
 # separate assignment, so that `set -e` stops the build if this fails
-platforms="$(GOOS="" GOARCH="" go run github.com/taskcluster/taskcluster/v120/internal/platforms go-binaries)"
+platforms="$(GOOS="" GOARCH="" go run github.com/taskcluster/taskcluster/v121/internal/platforms go-binaries)"
 for platform in ${platforms}; do
     build "${platform%/*}" "${platform#*/}"
 done

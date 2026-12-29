@@ -1,7 +1,7 @@
 // Command platforms prints the platforms that .platforms.yml lists under a
 // key, one per line and in the order of the file, for the Go build scripts:
 //
-//	go run github.com/taskcluster/taskcluster/v120/internal/platforms go-binaries
+//	go run github.com/taskcluster/taskcluster/v121/internal/platforms go-binaries
 //
 // It looks for .platforms.yml in the current directory and its parents.
 package main

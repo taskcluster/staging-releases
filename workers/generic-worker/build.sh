@@ -90,7 +90,7 @@ function install {
 GIT_REVISION="$(git rev-parse HEAD)"
 
 # engine/os/arch, from .platforms.yml
-PLATFORMS="$(GOOS="" GOARCH="" go run github.com/taskcluster/taskcluster/v120/internal/platforms generic-worker)"
+PLATFORMS="$(GOOS="" GOARCH="" go run github.com/taskcluster/taskcluster/v121/internal/platforms generic-worker)"
 HOST_PLATFORM="$(go env GOHOSTOS)/$(go env GOHOSTARCH)"
 if ! ${ALL_PLATFORMS} && ! grep -q "/${HOST_PLATFORM}\$" <<< "${PLATFORMS}"; then
   echo "generic-worker isn't built for ${HOST_PLATFORM}: it's not in .platforms.yml" >&2
@@ -116,7 +116,7 @@ if $TEST; then
 #   infrastructure/tooling/src/release/tasks.js
 # when a new major release is made.
 ####################################################################
-  CGO_ENABLED=1 GORACE="history_size=7" go test -tags insecure -failfast -ldflags "-X github.com/taskcluster/taskcluster/v120/workers/generic-worker.revision=${GIT_REVISION}" -race -timeout 1h ./...
+  CGO_ENABLED=1 GORACE="history_size=7" go test -tags insecure -failfast -ldflags "-X github.com/taskcluster/taskcluster/v121/workers/generic-worker.revision=${GIT_REVISION}" -race -timeout 1h ./...
   go tool goimports -w .
 
 fi

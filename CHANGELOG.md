@@ -3,6 +3,40 @@
 <!-- `yarn release` will insert the existing changelog snippets here: -->
 <!-- NEXT RELEASE HERE -->
 
+## v121.0.0
+
+### DEPLOYERS
+
+▶ [minor] [#9714](https://github.com/taskcluster/taskcluster/issues/9714)
+The GitHub service now forgets an installation when the GitHub App is uninstalled or suspended. The daily `sync` cron also removes installations that no longer exist on GitHub, and no longer stops after the first 30.
+
+### WORKER-DEPLOYERS
+
+▶ [MAJOR] [bug 2103898](http://bugzil.la/2103898)
+Worker-runner now writes each of the `files` in its worker configuration (including ZIP entries) as a new file readable only by the user it runs as (on Windows, also by Local System and the Administrators group), and moves it into place, replacing anything at its path rather than writing through it. Modes stored in ZIP archives are ignored, directories it creates are private, and neither a ZIP's destination nor the directories its entries pass through may be existing symlinks. With `cacheOverRestarts`, the state is now cached only once the files are in place. Files that tasks or a non-root worker need to read should be put in the worker image instead.
+
+Worker-runner also writes the `files` from the `worker-pool:<workerPoolId>` secret, which it previously refused. Files containing secrets belong there, not in the worker pool definition, which anyone who can read the worker pool can see.
+
+▶ [patch] [#9713](https://github.com/taskcluster/taskcluster/issues/9713)
+Generic-worker no longer panics when a task reclaim races taskcluster-proxy shutdown. Stopping the proxy feature now waits for any credential refresh in progress, as it did before v97.1.0, and a failed refresh is logged to the task log instead of crashing the worker.
+
+▶ [patch] [bug 2103317](http://bugzil.la/2103317)
+On macOS, generic-worker's checks of Chain of Trust keys and their directories now also refuse a path with an ACL allow entry (e.g. set with `chmod +a`), even one granting only read or list access, since it can grant access the mode bits don't show. Deny entries, such as the one macOS puts on home directories, are allowed. So are inherit-only entries, since they don't apply to paths that already exist, except on the key's directory: there any inheritable allow entry is refused, since files or subdirectories created there would get it.
+
+### USERS
+
+▶ [patch] [#9483](https://github.com/taskcluster/taskcluster/issues/9483)
+The GitHub service's `repository`, `latest` and `badge` endpoints no longer return a 500 when GitHub refuses to create an installation token (for example after the app was uninstalled); they respond as if the app is not installed.
+
+### Automated Package Updates
+
+<details>
+<summary>1 Dependabot updates</summary>
+
+* build(deps): bump node-forge from 1.4.4 to 1.5.0 (5c467ef5e6)
+
+</details>
+
 ## v120.0.1
 
 ### WORKER-DEPLOYERS
